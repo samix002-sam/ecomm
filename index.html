@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ElvanoCart - Home</title>
+  <link rel="icon" href="image/favi.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .fade-in-up {
+      animation: fadeInUp 0.5s ease-out;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-black text-[#f8f5ef] min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[#2f2f2f] bg-black/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="h-9 w-9 rounded-2xl bg-[#f0ebe1] flex items-center justify-center text-xl font-bold text-black">
+          E
+        </div>
+        <div>
+          <h1 class="font-semibold leading-tight text-[#f8f5ef]">ElvanoCart</h1>
+          <p class="text-xs text-[#b5afa5]">Style. Comfort. Everyday.</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="text-[#f8f5ef] font-medium">Home</a>
+        <a href="about.html" class="text-[#b5afa5] hover:text-[#f8f5ef] transition">About</a>
+        <a href="contact.html" class="text-[#b5afa5] hover:text-[#f8f5ef] transition">Contact</a>
+        <a href="order-tracking.html" class="text-[#b5afa5] hover:text-[#f8f5ef] transition">Order Tracking</a>
+        <a href="checkout.html" class="text-[#b5afa5] hover:text-[#f8f5ef] transition">Checkout</a>
+      </nav>
+
+      <!-- Search + Cart -->
+      <div class="flex items-center gap-3">
+        <form id="search-form" class="hidden sm:flex items-center gap-1 bg-[#111111] border border-[#3a3a3a] rounded-full px-3 py-1">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search products..."
+            class="bg-transparent outline-none text-xs text-[#f8f5ef] placeholder:text-[#a19b90] w-32"
+          />
+          <button type="submit" class="text-[#b5afa5] text-sm">🔍</button>
+        </form>
+
+        <a
+          href="cart.html"
+          id="cart-button"
+          class="relative flex items-center gap-1 text-sm bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] rounded-full px-3 py-1.5 transition"
+        >
+          🛒
+          <span>Cart</span>
+          <span id="cart-count" class="ml-1 inline-flex items-center justify-center text-[11px] w-5 h-5 rounded-full bg-black text-[#f0ebe1]">
+            0
+          </span>
+        </a>
+
+        <!-- Mobile menu icon (static links, no JS menu needed) -->
+        <button id="mobile-menu-toggle" class="md:hidden text-xl text-[#f8f5ef]">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-[#2f2f2f] bg-black">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2 text-sm">
+        <a href="index.html" class="text-[#f8f5ef] font-medium">Home</a>
+        <a href="about.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">About</a>
+        <a href="contact.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Contact</a>
+        <a href="order-tracking.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Order Tracking</a>
+        <a href="checkout.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Checkout</a>
+
+        <form id="search-form-mobile" class="mt-2 flex items-center gap-2 bg-[#111111] border border-[#3a3a3a] rounded-full px-3 py-1.5">
+          <input
+            id="search-input-mobile"
+            type="text"
+            placeholder="Search products..."
+            class="bg-transparent outline-none text-xs text-[#f8f5ef] placeholder:text-[#a19b90] w-full"
+          />
+          <button type="submit" class="text-[#b5afa5] text-sm">🔍</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1">
+    <div class="max-w-6xl mx-auto px-4 py-6 md:py-10 space-y-8">
+
+      <!-- Hero -->
+      <section class="grid md:grid-cols-[1.3fr,1fr] gap-8 items-center fade-in-up">
+        <div class="space-y-4">
+          <span class="inline-flex items-center text-[11px] font-medium bg-[#f0ebe1]/10 text-[#e8e3d8] border border-[#f0ebe1]/40 rounded-full px-2.5 py-1">
+            New Drop • Winter 2025
+          </span>
+          <h2 class="text-3xl md:text-4xl font-semibold leading-tight">
+            Step into comfort with
+            <span class="text-[#f0ebe1]">
+              ElvanoCart Sneakers
+            </span>
+          </h2>
+          <p class="text-sm text-[#d8d2c8] max-w-xl">
+            Premium everyday shoes engineered for comfort, style, and durability. Free shipping
+            and easy returns on every order.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="scrollToProducts()"
+              class="inline-flex items-center gap-2 bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] rounded-full px-4 py-2 text-sm font-medium transition"
+            >
+              Shop Featured
+              <span class="text-xs">▼</span>
+            </button>
+            <a
+              href="about.html"
+              class="inline-flex items-center gap-2 border border-[#3a3a3a] hover:border-[#f0ebe1] rounded-full px-4 py-2 text-sm text-[#e8e3d8] transition"
+            >
+              Learn more
+            </a>
+          </div>
+          <dl class="grid grid-cols-3 gap-4 pt-4 max-w-md text-xs text-[#d8d2c8]">
+            <div>
+              <dt class="font-semibold text-[#f8f5ef]">4.9★ rating</dt>
+              <dd>Trusted by 10K+ customers.</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-[#f8f5ef]">Free returns</dt>
+              <dd>30-day easy return policy.</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-[#f8f5ef]">Fast delivery</dt>
+              <dd>Ships in 24–48 hours.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Hero image -->
+        <div class="relative">
+          <div class="absolute -top-6 -right-4 h-32 w-32 rounded-full bg-[#f0ebe1]/20 blur-3xl opacity-60"></div>
+          <div class="absolute -bottom-8 -left-6 h-32 w-32 rounded-full bg-[#f0ebe1]/10 blur-3xl opacity-50"></div>
+
+          <div class="relative rounded-3xl overflow-hidden border border-[#3a3a3a] bg-[#111111] p-3 shadow-2xl">
+            <div class="rounded-2xl overflow-hidden">
+              <img
+                src="image/main.jpg"
+                alt="Hero Sneakers"
+                class="w-full h-full object-cover scale-105 hover:scale-110 transition-transform duration-700"
+              />
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs text-[#e8e3d8]">
+              <div>
+                <p class="font-medium">Nova AirFlex Runner</p>
+                <p class="text-[#b5afa5] text-[11px]">Breathable mesh • Cloud foam</p>
+              </div>
+              <p class="font-semibold text-[#f0ebe1]">₹3,499</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section id="product-section" class="mt-10 space-y-4 fade-in-up">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold">Featured Sneakers</h3>
+          <p class="text-xs text-[#b5afa5]">Handpicked for everyday comfort.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="product-grid">
+          <!-- Product 1 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Street Runner Sneaker"
+            data-category="running"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/2.jpg"
+                alt="Street Runner Sneaker"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Street Runner Sneaker</h4>
+              <p class="text-xs text-[#b5afa5]">Lightweight everyday sneaker with breathable mesh upper.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹2,999</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹3,499</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="1"
+                data-name="Street Runner Sneaker"
+                data-price="2999"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Urban Flex High-Top"
+            data-category="casual"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/3.jpg"
+                alt="Urban Flex High-Top"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Urban Flex High-Top</h4>
+              <p class="text-xs text-[#b5afa5]">Bold street style sneaker with cushioned ankle support.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹3,499</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹3,999</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="2"
+                data-name="Urban Flex High-Top"
+                data-price="3499"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="CloudWalk Trainer"
+            data-category="training"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/4.jpg"
+                alt="CloudWalk Trainer"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">CloudWalk Trainer</h4>
+              <p class="text-xs text-[#b5afa5]">All-day cushion foam for walking, workouts, and more.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹2,499</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹2,999</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="3"
+                data-name="CloudWalk Trainer"
+                data-price="2499"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Night Rider Pro"
+            data-category="running"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/hero.jpg"
+                alt="Night Rider Pro"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Night Rider Pro</h4>
+              <p class="text-xs text-[#b5afa5]">Reflective accents for safe night runs and rides.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹3,199</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹3,699</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="4"
+                data-name="Night Rider Pro"
+                data-price="3199"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Everyday Slip-On"
+            data-category="casual"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/hero-section.jpg"
+                alt="Everyday Slip-On"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Everyday Slip-On</h4>
+              <p class="text-xs text-[#b5afa5]">Minimal, comfy, and quick to wear on busy days.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹1,999</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹2,499</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="5"
+                data-name="Everyday Slip-On"
+                data-price="1999"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Bolt X Performance"
+            data-category="training"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/5.jpg"
+                alt="Bolt X Performance"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Bolt X Performance</h4>
+              <p class="text-xs text-[#b5afa5]">Responsive cushioning built for intense gym sessions.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹3,799</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹4,299</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="6"
+                data-name="Bolt X Performance"
+                data-price="3799"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+       <section id="product-section" class="mt-10 space-y-4 fade-in-up">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold">Featured Accessory </h3>
+          <p class="text-xs text-[#b5afa5]">Handpicked for everyday comfort.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="product-grid">
+          <!-- Product 1 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Lux Aura Accessory"
+            data-category="running"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/s1.jpg"
+                alt="Lux Aura Accessory"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Lux Aura Accessory</h4>
+              <p class="text-xs text-[#b5afa5]">Minimal luxury accessories with a soft, elegant feel.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹2,999</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹3,499</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="1"
+                data-name="Lux Aura Accessory"
+                data-price="2999"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Urban Craft Accessory"
+            data-category="casual"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/s2.jpg"
+                alt="Urban Craft Accessory"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Urban Craft Accessory</h4>
+              <p class="text-xs text-[#b5afa5]">Hand-designed accessories made for modern city lifestyle.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹3,499</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹3,999</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="2"
+                data-name="Urban Craft Accessory"
+                data-price="3499"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Silver Mode Accessory"
+            data-category="training"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/s3.jpg"
+                alt="Silver Mode Accessory"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Silver Mode Accessory</h4>
+              <p class="text-xs text-[#b5afa5]">Premium metal accessories with a sleek contemporary look.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹2,499</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹2,999</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="3"
+                data-name="Silver Mode Accessory"
+                data-price="2499"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Luxe Beam Accessory"
+            data-category="running"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/s4.jpg"
+                alt="Luxe Beam Accessory"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Luxe Beam Accessory</h4>
+              <p class="text-xs text-[#b5afa5]">Bold modern accessories engineered for trendsetters.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹3,199</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹3,699</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="4"
+                data-name="Luxe Beam Accessory"
+                data-price="3199"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Trend Forge Accessory"
+            data-category="casual"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/s5.jpg"
+                alt="Trend Forge Accessory"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Trend Forge Accessory</h4>
+              <p class="text-xs text-[#b5afa5]">Where fashion trends are shaped into everyday essentials.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹1,999</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹2,499</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="5"
+                data-name="Trend Forge Accessory"
+                data-price="1999"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div
+            class="product-card group relative flex flex-col rounded-2xl bg-[#111111] border border-[#3a3a3a] p-4 hover:-translate-y-1 hover:border-[#f0ebe1] hover:shadow-xl hover:shadow-[#f0ebe1]/20 transition-all duration-300"
+            data-name="Pure Loom Accessory"
+            data-category="training"
+          >
+            <div class="aspect-square overflow-hidden rounded-xl mb-4">
+              <img
+                src="image/s6.jpg"
+                alt="Pure Loom Accessory"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="flex-1 space-y-1">
+              <h4 class="font-semibold text-sm">Pure Loom Accessory</h4>
+              <p class="text-xs text-[#b5afa5]">Minimalist handcrafted accessories inspired by simplicity.</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-sm">
+              <div>
+                <p class="font-semibold text-[#f0ebe1]">₹3,799</p>
+                <p class="text-[11px] text-[#b5afa5] line-through">₹4,299</p>
+              </div>
+              <button
+                class="add-to-cart text-xs font-medium px-3 py-1.5 rounded-full bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] transition"
+                data-id="6"
+                data-name="Pure Loom Accessory"
+                data-price="3799"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#2f2f2f] py-4 text-[11px] text-[#b5afa5] text-center">
+    © <span id="year"></span> ElvanoCart. Made By Sameer.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function scrollToProducts() {
+      const el = document.getElementById("product-section");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  </script>
+</body>
+</html>

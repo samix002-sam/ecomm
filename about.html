@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ElvanoCart - About</title>
+  <link rel="icon" href="image/favi.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-[#f8f5ef] min-h-screen flex flex-col">
+  <!-- Header (same structure, About active) -->
+  <header class="sticky top-0 z-30 border-b border-[#2f2f2f] bg-black/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="h-9 w-9 rounded-2xl bg-[#f0ebe1] flex items-center justify-center text-xl font-bold text-black">
+          E
+        </div>
+        <div>
+          <h1 class="font-semibold leading-tight text-[#f8f5ef]">ElvanoCart</h1>
+          <p class="text-xs text-[#b5afa5]">Style. Comfort. Everyday.</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Home</a>
+        <a href="about.html" class="text-[#f8f5ef] font-medium">About</a>
+        <a href="contact.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Contact</a>
+        <a href="order-tracking.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Order Tracking</a>
+        <a href="checkout.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Checkout</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-1 bg-[#111111] border border-[#3a3a3a] rounded-full px-3 py-1">
+          <input
+            type="text"
+            disabled
+            placeholder="Search on Home"
+            class="bg-transparent outline-none text-xs text-[#b5afa5] placeholder:text-[#a19b90] w-32"
+          />
+        </div>
+        <a
+          href="cart.html"
+          class="relative flex items-center gap-1 text-sm bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] rounded-full px-3 py-1.5 transition"
+        >
+          🛒
+          <span>Cart</span>
+          <span id="cart-count" class="ml-1 inline-flex items-center justify-center text-[11px] w-5 h-5 rounded-full bg-black text-[#f0ebe1]">
+            0
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <section class="fade-in-up space-y-4">
+        <h2 class="text-2xl font-semibold">About ElvanoCart</h2>
+        <p class="text-sm text-[#d8d2c8] max-w-2xl">
+          ElvanoCart is a modern sneaker destination built for creators, students, and working
+          professionals who want style without compromising on comfort. Every pair is tested for
+          long-hour wear, city walks, and quick trips between home, college, and office.
+        </p>
+        <div class="grid md:grid-cols-3 gap-4 text-xs text-[#d8d2c8]">
+          <div class="rounded-2xl border border-[#2f2f2f] bg-[#111111] p-4">
+            <p class="font-semibold mb-1 text-[#f8f5ef]">Crafted for India</p>
+            <p>Designed for Indian weather, busy streets, and daily local travel.</p>
+          </div>
+          <div class="rounded-2xl border border-[#2f2f2f] bg-[#111111] p-4">
+            <p class="font-semibold mb-1 text-[#f8f5ef]">Fair Prices</p>
+            <p>Premium look and feel without heavy luxury price tags.</p>
+          </div>
+          <div class="rounded-2xl border border-[#2f2f2f] bg-[#111111] p-4">
+            <p class="font-semibold mb-1 text-[#f8f5ef]">Sustainability</p>
+            <p>We’re gradually moving towards more eco-friendly materials and packaging.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#2f2f2f] py-4 text-[11px] text-[#b5afa5] text-center">
+    © <span id="year"></span> ElvanoCart.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

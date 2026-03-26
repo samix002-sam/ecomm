@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ElvanoCart - Order Tracking</title>
+  <link rel="icon" href="image/favi.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-[#f8f5ef] min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[#2f2f2f] bg-black/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="h-9 w-9 rounded-2xl bg-[#f0ebe1] flex items-center justify-center text-xl font-bold text-black">
+          E
+        </div>
+        <div>
+          <h1 class="font-semibold leading-tight text-[#f8f5ef]">ElvanoCart</h1>
+          <p class="text-xs text-[#b5afa5]">Style. Comfort. Everyday.</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Home</a>
+        <a href="about.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">About</a>
+        <a href="contact.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Contact</a>
+        <a href="order-tracking.html" class="text-[#f8f5ef] font-medium">Order Tracking</a>
+        <a href="checkout.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Checkout</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a
+          href="cart.html"
+          class="relative flex items-center gap-1 text-sm bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] rounded-full px-3 py-1.5 transition"
+        >
+          🛒
+          <span>Cart</span>
+          <span id="cart-count" class="ml-1 inline-flex items-center justify-center text-[11px] w-5 h-5 rounded-full bg-black text-[#f0ebe1]">
+            0
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <section class="max-w-xl space-y-4 fade-in-up">
+        <h2 class="text-2xl font-semibold">Track your order</h2>
+        <p class="text-sm text-[#d8d2c8]">
+          Enter your order ID and email to see the current delivery status (demo).
+        </p>
+        <p class="text-xs text-[#b5afa5]" id="last-order-info"></p>
+
+        <form id="order-form" class="space-y-4 bg-[#111111] border border-[#2f2f2f] rounded-2xl p-4 text-sm">
+          <div class="space-y-1">
+            <label class="text-[#f8f5ef]">Order ID</label>
+            <input
+              type="text"
+              id="order-id-input"
+              required
+              class="w-full rounded-lg bg-black border border-[#3a3a3a] px-3 py-2 text-xs outline-none focus:border-[#f0ebe1]"
+              placeholder="e.g., NC-250101-1234"
+            />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[#f8f5ef]">Email</label>
+            <input
+              type="email"
+              required
+              class="w-full rounded-lg bg-black border border-[#3a3a3a] px-3 py-2 text-xs outline-none focus:border-[#f0ebe1]"
+              placeholder="you@example.com"
+            />
+          </div>
+          <button
+            type="submit"
+            class="text-sm font-medium bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] rounded-full px-4 py-2 transition"
+          >
+            Check status
+          </button>
+        </form>
+
+        <div id="order-status" class="hidden mt-4 bg-[#111111] border border-[#2f2f2f] rounded-2xl p-4 text-xs space-y-2">
+          <p class="font-semibold text-[#f8f5ef]">Order status</p>
+          <p id="order-status-text" class="text-[#d8d2c8]"></p>
+          <ul class="mt-2 space-y-1" id="order-timeline"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#2f2f2f] py-4 text-[11px] text-[#b5afa5] text-center">
+    © <span id="year"></span> ElvanoCart.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

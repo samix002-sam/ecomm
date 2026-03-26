@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ElvanoCart - Cart</title>
+  <link rel="icon" href="image/favi.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-[#f8f5ef] min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[#2f2f2f] bg-black/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="h-9 w-9 rounded-2xl bg-[#f0ebe1] flex items-center justify-center text-xl font-bold text-black">
+          E
+        </div>
+        <div>
+          <h1 class="font-semibold leading-tight text-[#f8f5ef]">ElvanoCart</h1>
+          <p class="text-xs text-[#b5afa5]">Style. Comfort. Everyday.</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Home</a>
+        <a href="about.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">About</a>
+        <a href="contact.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Contact</a>
+        <a href="order-tracking.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Order Tracking</a>
+        <a href="checkout.html" class="text-[#b5afa5] hover:text-[#f8f5ef]">Checkout</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a
+          href="cart.html"
+          class="relative flex items-center gap-1 text-sm bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] rounded-full px-3 py-1.5 transition"
+        >
+          🛒
+          <span>Cart</span>
+          <span id="cart-count" class="ml-1 inline-flex items-center justify-center text-[11px] w-5 h-5 rounded-full bg-black text-[#f0ebe1]">
+            0
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <section class="space-y-4 fade-in-up">
+        <h2 class="text-2xl font-semibold">Your Cart</h2>
+        <p class="text-sm text-[#d8d2c8]">Review items, update quantities, and move to checkout.</p>
+
+        <div id="cart-empty" class="text-sm text-[#b5afa5]">
+          Your cart is empty. Add some sneakers from the home page. 🙂
+        </div>
+
+        <div id="cart-content" class="hidden space-y-4">
+          <div id="cart-items" class="space-y-3 text-xs"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm bg-[#111111] border border-[#2f2f2f] rounded-2xl p-4">
+            <div>
+              <p class="text-[#d8d2c8]">Subtotal</p>
+              <p id="cart-subtotal" class="font-semibold text-[#f0ebe1]">₹0</p>
+              <p class="text-[11px] text-[#b5afa5]">Shipping and taxes calculated at checkout.</p>
+            </div>
+            <a
+              href="checkout.html"
+              class="bg-[#f0ebe1] text-black hover:bg-[#e2dbcf] rounded-full px-4 py-2 text-sm font-medium transition text-center"
+            >
+              Continue to checkout →
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#2f2f2f] py-4 text-[11px] text-[#b5afa5] text-center">
+    © <span id="year"></span> ElvanoCart.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
